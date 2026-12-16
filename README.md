@@ -26,9 +26,9 @@ Authors: Paul Erdős
 
 Location: Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.
 
-Hayman gave a classical obstruction. The unsigned note shared by Przemek Chojecki gives the counterexample via Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample.
+Hayman’s Theorem 2 gives the negative answer for every positive exponent on every escaping path, as explained by the growth bounds in Hayman and Lingham, Problem 2.6, and the revised note by Yuta Oriike. The unsigned note shared by Przemek Chojecki gives another derivation through Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample.
 
-Previous manuscript commit: `806adf3fb6ccb2209f19351ef28984c8f76afad0`
+Previous manuscript commit: `6e79242b1ce6f0f62c732f21e65f31ae8f10bb97`
 
 ## 中文题名
 
