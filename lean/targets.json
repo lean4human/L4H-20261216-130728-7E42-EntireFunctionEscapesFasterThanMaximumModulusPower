@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-130728-7E42-EntireFunctionEscapesFasterThanMaximumModulusPower",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86",
+      "source": {
+        "revision": "806adf3fb6ccb2209f19351ef28984c8f76afad0",
+        "path": "README.md",
+        "sha256": "b3c1aa6ca3f2689fe71ef0bc0757e9d6c5968bba8baaec8aef1f90eae9072659",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.",
+        "prior_credit": "Hayman gave a classical obstruction. The unsigned note shared by Przemek Chojecki gives the counterexample via Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample."
+      },
+      "reading": {
+        "en": {
+          "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nFor $r\\ge 0$, write $M_f(r)=\\max_{|z|=r}|f(z)|$. Does every such $f$ admit an exponent $\\varepsilon>0$ and a path $\\gamma$ to infinity such that\n\n$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$\n\nThe exponent may depend on $f$ and is constant along the path.",
+          "title": "Escape faster than a positive power of the maximum modulus",
+          "value": "The target pins down the positive-power example and permits a counterexample that defeats every exponent on every escaping path."
+        },
+        "zh": {
+          "statement": "趋于无穷远的路径是连续映射 $\\gamma:\\mathbb{R}\\to\\mathbb{C}$，满足 $t\\to+\\infty$ 时 $|\\gamma(t)|\\to+\\infty$。只用到它在 $[0,\\infty)$ 上的限制。\n\n对 $r\\ge 0$，记 $M_f(r)=\\max_{|z|=r}|f(z)|$。对每个这样的 $f$，是否存在指数 $\\varepsilon>0$ 和一条趋于无穷远的路径 $\\gamma$，使\n\n$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$\n\n指数可以依赖于 $f$，沿路径保持不变。",
+          "title": "沿逃逸路径增长快于最大模的正幂",
+          "value": "目标精确固定原问的正幂例子，可以验证同一个函数能否在每条逃逸路径上排除所有正指数。"
+        }
+      }
+    }
+  }
 }
