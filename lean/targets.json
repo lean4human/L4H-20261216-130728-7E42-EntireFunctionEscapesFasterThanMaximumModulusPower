@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86",
       "source": {
-        "revision": "6e79242b1ce6f0f62c732f21e65f31ae8f10bb97",
+        "revision": "fe3bc954150a456763679eb6a6032236a6f75b5a",
         "path": "README.md",
-        "sha256": "31457dc146a2569669f65fe6930d079c5b625f3939fd4ec95f3b7a7501cd277d",
+        "sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8",
         "authors": [
           "Paul Erdős"
         ],
         "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.",
-        "prior_credit": "Hayman gave a classical obstruction. The unsigned note shared by Przemek Chojecki gives the counterexample via Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample."
+        "prior_credit": "Hayman’s Theorem 2 gives the negative answer for every positive exponent on every escaping path, as explained by the growth bounds in Hayman and Lingham, Problem 2.6, and the revised note by Yuta Oriike. The unsigned note shared by Przemek Chojecki gives another derivation through Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample."
       },
       "reading": {
         "en": {
