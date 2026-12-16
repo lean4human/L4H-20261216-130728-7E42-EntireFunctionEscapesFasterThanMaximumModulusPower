@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86",
-      "source": {
-        "revision": "fe3bc954150a456763679eb6a6032236a6f75b5a",
-        "path": "README.md",
-        "sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.",
-        "prior_credit": "Hayman’s Theorem 2 gives the negative answer for every positive exponent on every escaping path, as explained by the growth bounds in Hayman and Lingham, Problem 2.6, and the revised note by Yuta Oriike. The unsigned note shared by Przemek Chojecki gives another derivation through Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample."
-      },
       "reading": {
         "en": {
           "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nFor $r\\ge 0$, write $M_f(r)=\\max_{|z|=r}|f(z)|$. Does every such $f$ admit an exponent $\\varepsilon>0$ and a path $\\gamma$ to infinity such that\n\n$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$\n\nThe exponent may depend on $f$ and is constant along the path.",
@@ -35,7 +23,43 @@
           "title": "沿逃逸路径增长快于最大模的正幂",
           "value": "目标精确固定原问的正幂例子，可以验证同一个函数能否在每条逃逸路径上排除所有正指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A half-line path extends by its value at zero. The radius-zero circle is a singleton, and a possible zero denominator there has no effect on the positive-radius tail.",
+        "correspondence": {
+          "conclusion": "The ratio of the function norm on the path to the selected power of the maximum modulus at the path radius tends to positive infinity.",
+          "correspondence": "The English and Chinese statements give the same quantifiers, circular maximum and limit. The Lean binders, circle supremum, real power and atTop limits encode those terms directly.",
+          "definitions": "Entire means complex differentiable on the whole plane. Maximum modulus is the circle maximum, and escape means a continuous path whose norm tends to infinity.",
+          "hypotheses": "The function is nonpolynomial. The real exponent is strictly positive and is selected after the function. The path is continuous and escapes to infinity.",
+          "reviewer": "site-review-fd1hJ77WqUpDrnGZPDzZDC4VuZkldA7DbxQJHZYJIqQ",
+          "scope": "This target fixes the explicit maximum-modulus power example. Item IV.6.1 treats growth against powers of the radius. The preceding sentence asks for path length. The general comparison-function readings and the subsequent integral question are separate.",
+          "source_statement": "Paul Erdős, Some unsolved problems (1961), printed page 249, Section IV item 6, the positive-power example in the question following the length question."
+        },
+        "dependencies": "The target imports Mathlib and defines its own circle maximum. Benson’s fixed upstream definitions of the path and circle maximum agree at source level. The upstream algebraic transcendence hypothesis implies the target’s nonpolynomial hypothesis, since any polynomial representation by p would give the nonzero relation X minus C p over the polynomial coefficient ring.",
+        "domains": "The functions and paths have codomain the complex plane. Time, radius and exponent are real, with nonnegative path radii and strictly positive exponents.",
+        "evidence": {
+          "audit_sha256": "5792c3cfa4608c6059741a8bb8ad33a0a2e73cdd252c5c89971fdde681012ae5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebbf248a7da0f1ca3e95854cd7af004b26408c466824dfbb20238f1d6befdf8b"
+        },
+        "nonvacuity": "The complex exponential is a witness to the nonempty class. Cauchy’s coefficient estimate gives divergence of maximum modulus for every eligible f, and the positive real ray is an escaping path.",
+        "preparer": "site-publication-fe3bc954150a456763679eb6a6032236a6f75b5a",
+        "reviewer": "site-review-fd1hJ77WqUpDrnGZPDzZDC4VuZkldA7DbxQJHZYJIqQ",
+        "source_sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8",
+        "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.",
+        "path": "README.md",
+        "prior_credit": "Hayman’s Theorem 2 gives the negative answer for every positive exponent on every escaping path, as explained by the growth bounds in Hayman and Lingham, Problem 2.6, and the revised note by Yuta Oriike. The unsigned note shared by Przemek Chojecki gives another derivation through Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample.",
+        "revision": "fe3bc954150a456763679eb6a6032236a6f75b5a",
+        "sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8"
+      },
+      "state": "ready",
+      "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86"
     }
   }
 }

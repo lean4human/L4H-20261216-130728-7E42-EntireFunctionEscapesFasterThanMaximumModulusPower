@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ be complex differentiable everywhere and suppose that it is not a polynomial function.",
+      "id": "universal-transcendental-entire-function",
+      "lean_fragment": "  ∀ f : ℂ → ℂ, Differentiable ℂ f →\n    (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, f z = p.eval z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.",
+      "id": "continuous-path-escaping-to-infinity",
+      "lean_fragment": "      ∃ γ : ℝ → ℂ, Continuous γ ∧\n        Tendsto (fun t ↦ ‖γ t‖) atTop atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge 0$, write $M_f(r)=\\max_{|z|=r}|f(z)|$.",
+      "id": "maximum-modulus-on-the-radius-circle",
+      "lean_fragment": "noncomputable def erdos514MaximumModulus (f : ℂ → ℂ) (r : ℝ) : ℝ :=\n  ⨆ z : {z : ℂ // ‖z‖ = r}, ‖f z‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge 0$, write $M_f(r)=\\max_{|z|=r}|f(z)|$. Does every such $f$ admit an exponent $\\varepsilon>0$ and a path $\\gamma$ to infinity such that\n\n$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$\n\nThe exponent may depend on $f$ and is constant along the path.",
+      "id": "one-positive-real-exponent-per-function",
+      "lean_fragment": "    ∃ ε : ℝ, 0 < ε ∧\n      ∃ γ : ℝ → ℂ, Continuous γ ∧\n        Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$",
+      "id": "positive-infinite-limit-of-the-power-quotient",
+      "lean_fragment": "        Tendsto (fun t ↦ ‖f (γ t)‖ / Real.rpow (erdos514MaximumModulus f ‖γ t‖) ε)\n          atTop atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe3bc954150a456763679eb6a6032236a6f75b5a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the positive-power question with one exponent chosen for each transcendental entire function. A disproof can exhibit one function for which the quotient fails to diverge along every escaping path, for every positive exponent.",
+      "credit": "Paul Erdős posed the power example in 1961. W. K. Hayman’s 1960 Theorem 2 implies the negative answer, and Yuta Oriike’s revised note explains the growth comparison. The unsigned note shared by Przemek Chojecki gives a written derivation using Langley’s formulation of a result of Barth, Brannan and Hayman. Sven Hardy Benson’s AI-assisted Lean development supplies an unconditional counterexample.",
+      "motivation": "The maximum modulus records the largest modulus an entire function attains at each radius. Erdős asked whether the modulus along a single escaping path can grow faster than a positive power of that circular maximum.",
+      "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nFor $r\\ge 0$, write $M_f(r)=\\max_{|z|=r}|f(z)|$. Does every such $f$ admit an exponent $\\varepsilon>0$ and a path $\\gamma$ to infinity such that\n\n$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$\n\nThe exponent may depend on $f$ and is constant along the path.",
+      "title": "Escape faster than a positive power of the maximum modulus"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定原问的正幂例子，允许对每个超越整函数选择一个正指数。否证只需给出同一个超越整函数，使所有正指数和所有逃逸路径上的相应比值都无法趋于无穷大。",
+      "credit": "Paul Erdős 于 1961 年提出正幂例子。W. K. Hayman 1960 年的定理 2 蕴含否定答案，Yuta Oriike 的修订笔记说明了增长界如何导出反例。Przemek Chojecki 分享的未署名笔记通过 Langley 对 Barth、Brannan 和 Hayman 结果的表述给出了书面推导。Sven Hardy Benson 的 AI 辅助 Lean 工作给出了无条件反例。",
+      "motivation": "最大模记录整函数在每个半径的圆周上能达到的最大值。Erdős 问的是，能否沿一条趋于无穷远的路径，使函数模长相对于该最大模的某个正幂还趋于无穷大。",
+      "statement": "趋于无穷远的路径是连续映射 $\\gamma:\\mathbb{R}\\to\\mathbb{C}$，满足 $t\\to+\\infty$ 时 $|\\gamma(t)|\\to+\\infty$。只用到它在 $[0,\\infty)$ 上的限制。\n\n对 $r\\ge 0$，记 $M_f(r)=\\max_{|z|=r}|f(z)|$。对每个这样的 $f$，是否存在指数 $\\varepsilon>0$ 和一条趋于无穷远的路径 $\\gamma$，使\n\n$$\n\\lim_{t\\to+\\infty}\\frac{|f(\\gamma(t))|}{M_f(|\\gamma(t)|)^{\\varepsilon}}=+\\infty?\n$$\n\n指数可以依赖于 $f$，沿路径保持不变。",
+      "title": "沿逃逸路径增长快于最大模的正幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-130728-7E42-EntireFunctionEscapesFasterThanMaximumModulusPower",
+  "review_scope": {
+    "boundary_cases": "A half-line path extends by its value at zero. The radius-zero circle is a singleton, and a possible zero denominator there has no effect on the positive-radius tail.",
+    "correspondence": {
+      "conclusion": "The ratio of the function norm on the path to the selected power of the maximum modulus at the path radius tends to positive infinity.",
+      "correspondence": "The English and Chinese statements give the same quantifiers, circular maximum and limit. The Lean binders, circle supremum, real power and atTop limits encode those terms directly.",
+      "definitions": "Entire means complex differentiable on the whole plane. Maximum modulus is the circle maximum, and escape means a continuous path whose norm tends to infinity.",
+      "hypotheses": "The function is nonpolynomial. The real exponent is strictly positive and is selected after the function. The path is continuous and escapes to infinity.",
+      "reviewer": "site-review-fd1hJ77WqUpDrnGZPDzZDC4VuZkldA7DbxQJHZYJIqQ",
+      "scope": "This target fixes the explicit maximum-modulus power example. Item IV.6.1 treats growth against powers of the radius. The preceding sentence asks for path length. The general comparison-function readings and the subsequent integral question are separate.",
+      "source_statement": "Paul Erdős, Some unsolved problems (1961), printed page 249, Section IV item 6, the positive-power example in the question following the length question."
+    },
+    "dependencies": "The target imports Mathlib and defines its own circle maximum. Benson’s fixed upstream definitions of the path and circle maximum agree at source level. The upstream algebraic transcendence hypothesis implies the target’s nonpolynomial hypothesis, since any polynomial representation by p would give the nonzero relation X minus C p over the polynomial coefficient ring.",
+    "domains": "The functions and paths have codomain the complex plane. Time, radius and exponent are real, with nonnegative path radii and strictly positive exponents.",
+    "nonvacuity": "The complex exponential is a witness to the nonempty class. Cauchy’s coefficient estimate gives divergence of maximum modulus for every eligible f, and the positive real ray is an escaping path.",
+    "preparer": "site-publication-fe3bc954150a456763679eb6a6032236a6f75b5a",
+    "reviewer": "site-review-fd1hJ77WqUpDrnGZPDzZDC4VuZkldA7DbxQJHZYJIqQ",
+    "source_sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8",
+    "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.",
+    "path": "README.md",
+    "prior_credit": "Hayman’s Theorem 2 gives the negative answer for every positive exponent on every escaping path, as explained by the growth bounds in Hayman and Lingham, Problem 2.6, and the revised note by Yuta Oriike. The unsigned note shared by Przemek Chojecki gives another derivation through Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample.",
+    "revision": "fe3bc954150a456763679eb6a6032236a6f75b5a",
+    "sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8"
+  },
+  "source_digest": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8",
+  "sources": {
+    "README.md": {
+      "sha256": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\n\nnoncomputable def erdos514MaximumModulus (f : ℂ → ℂ) (r : ℝ) : ℝ :=\n  ⨆ z : {z : ℂ // ‖z‖ = r}, ‖f z‖\n\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℂ → ℂ, Differentiable ℂ f →\n    (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, f z = p.eval z) →\n    ∃ ε : ℝ, 0 < ε ∧\n      ∃ γ : ℝ → ℂ, Continuous γ ∧\n        Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧\n        Tendsto (fun t ↦ ‖f (γ t)‖ / Real.rpow (erdos514MaximumModulus f ‖γ t‖) ε)\n          atTop atTop\n",
+    "state": "preparing",
+    "target_digest": "4b7606b8a361e3dff053e432f4abd7f595470fd4c708da2011cf0779b66acd86"
+  },
+  "target_id": "proposition"
+}

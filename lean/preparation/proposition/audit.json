@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Constants and all polynomial functions are excluded. An entire function may have zeros at individual points.",
+      "clause": "universal-transcendental-entire-function",
+      "conclusion": "Each function in this class must have some positive exponent and some escaping path satisfying the limiting comparison.",
+      "definitions": "Complex differentiability everywhere gives an entire function. Transcendental entire means there is no complex polynomial whose evaluation agrees with it everywhere.",
+      "dependencies": "Mathlib supplies complex differentiability, polynomial evaluation and the complex norm. The target states both hypotheses explicitly.",
+      "hypotheses": "Differentiable over the complex field and the negated existence of a pointwise polynomial representation.",
+      "nonvacuity": "The complex exponential is an entire nonpolynomial function, so the quantified class contains examples.",
+      "quantifiers": "The claim ranges over every function from the complex plane to itself. Both hypotheses precede the existential choices.",
+      "scope_and_credit": "Erdős is the proposer. His later statement of IV.6.1 makes the nonpolynomial convention explicit. The power question continues the same setting on the 1961 page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at time zero and the negative-time part affect neither of the two limits along the positive tail.",
+      "clause": "continuous-path-escaping-to-infinity",
+      "conclusion": "A restriction to nonnegative times still escapes. An eligible half-line path extends continuously by its initial value on negative times.",
+      "definitions": "Continuous gamma and convergence of its complex norm to positive infinity, expressed by Tendsto with two atTop filters.",
+      "dependencies": "Mathlib supplies continuity, the norm on the complex plane and the atTop filter on the real line.",
+      "hypotheses": "The path has real parameter and values in the complex plane. Its radius is the Euclidean norm of its complex value.",
+      "nonvacuity": "The real axis parametrized by gamma(t) equal to the complex image of t gives a continuous escaping path.",
+      "quantifiers": "The path is chosen together with the exponent after the function is fixed. The parameter tends to positive infinity.",
+      "scope_and_credit": "This is the escaping path in Erdős’s positive-power example. The question about measuring path length is a separate sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero gives the singleton containing zero. The comparison uses only path radii, which are always nonnegative.",
+      "clause": "maximum-modulus-on-the-radius-circle",
+      "conclusion": "The function erdos514MaximumModulus gives the maximum modulus used as the base of the real power in the comparison.",
+      "definitions": "The Lean indexed supremum of the norms of f on the circle equals the attained maximum by nonemptiness, compactness and continuity.",
+      "dependencies": "The circle is a compact subset of the complex plane. The extreme value theorem and the real supremum identify the two definitions.",
+      "hypotheses": "The circle is nonempty for every nonnegative radius. Complex differentiability implies continuity of f and of its norm.",
+      "nonvacuity": "For any positive radius, a nonzero entire function cannot vanish everywhere on the circle, so its maximum modulus is positive.",
+      "quantifiers": "For each nonnegative real radius, the maximum ranges over all complex points with that norm.",
+      "scope_and_credit": "The maximum modulus notation is defined in item IV.5 and reused in IV.6. The maximal Taylor term in IV.5 is a distinct quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint epsilon equal to zero is excluded. Positive noninteger exponents are included and use real powers.",
+      "clause": "one-positive-real-exponent-per-function",
+      "conclusion": "A single exponent and a single path must work for each given f. The choice of exponent may depend on f.",
+      "definitions": "The binder is a real epsilon and the strict condition is zero less than epsilon. Real.rpow uses that same epsilon throughout the limit.",
+      "dependencies": "The order of the Lean binders and the real power in the conclusion implement the same comparison in both language versions.",
+      "hypotheses": "A witness exponent must be strictly positive, as in the positive-power reading of the example in the frozen manuscript.",
+      "nonvacuity": "There are eligible witnesses for particular functions. For the complex exponential on the positive real ray, every exponent between zero and one works.",
+      "quantifiers": "The order is every eligible f, then some positive real exponent, then some escaping path. The exponent is fixed as the path parameter varies.",
+      "scope_and_credit": "This is the explicit power example in the 1961 question. Hayman supplies a single counterexample that also rules out choosing the power uniformly before the function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the initial path meets zero and f(0) is zero, real division in Lean is total there. The tail on positive radii determines the limit.",
+      "clause": "positive-infinite-limit-of-the-power-quotient",
+      "conclusion": "Tendsto to atTop requires the quotient to exceed every fixed real threshold eventually. Arbitrarily late bounded quotients disprove that limit.",
+      "definitions": "The numerator is the complex norm of f evaluated on the path. The denominator is the real epsilon power of the circle maximum at the path radius.",
+      "dependencies": "Mathlib provides Real.rpow, real division, the norm, and Tendsto. The circle maximum is defined within the frozen target.",
+      "hypotheses": "Positive epsilon, escape of the path radius and an entire nonpolynomial f make the denominator positive on the relevant tail.",
+      "nonvacuity": "A nonzero Taylor coefficient of positive degree and Cauchy’s estimate force the maximum modulus to diverge along every escaping path.",
+      "quantifiers": "The quotient must tend to positive infinity as the real parameter tends to positive infinity on the chosen path.",
+      "scope_and_credit": "Hayman’s theorem, the written derivation shared by Chojecki, and Benson’s unconditional not_parts_iii all cover the failure of this limit for the full power question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebbf248a7da0f1ca3e95854cd7af004b26408c466824dfbb20238f1d6befdf8b",
+  "repository": "lean4human/L4H-20261216-130728-7E42-EntireFunctionEscapesFasterThanMaximumModulusPower",
+  "reviewer_operation": "site-review-fd1hJ77WqUpDrnGZPDzZDC4VuZkldA7DbxQJHZYJIqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary scan at printed p. 249 explicitly asks about a positive power of the maximum modulus after IV.6.1 and the length question. The bilingual manuscript and the Lean target preserve the full positive-power quantification, so either direction decides that example. Fix Hayman’s auxiliary function lambda(r) = exp(r) before choosing any exponent or path. The fast-growth witness has log M(r) greater than exp(exp(r)) eventually. On any escaping path where the function norm tends to infinity, Hayman gives log |f| at most r^C eventually. The log quotient is then at most r^C minus epsilon times exp(exp(r)), which tends to negative infinity for every positive epsilon. On any other escaping path the function norm is bounded along some sequence of times tending to infinity, and the denominator diverges along that sequence. Thus one witness refutes the complete target. The separate written proof and the unconditional fixed Lean declaration agree in direction and scope.",
+  "source_digest": "4a48ceb7b273b8ad2ab8b234a2d6c5e795532ca92d2c4463f394e17bba055be8",
+  "target_id": "proposition"
+}
