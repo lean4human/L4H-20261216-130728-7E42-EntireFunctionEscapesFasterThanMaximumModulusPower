@@ -20,6 +20,40 @@ Paul Erdős, Some unsolved problems, A Magyar Tudományos Akadémia Matematikai 
 
 Let $f:\mathbb{C}\to\mathbb{C}$ be complex differentiable everywhere and suppose that it is not a polynomial function.
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, positive-power example in the sentence after the length question.
+
+Hayman gave a classical obstruction. The unsigned note shared by Przemek Chojecki gives the counterexample via Langley’s formulation of a result by Barth, Brannan and Hayman. Sven Hardy Benson provides an AI-assisted Lean counterexample.
+
+Previous manuscript commit: `806adf3fb6ccb2209f19351ef28984c8f76afad0`
+
+## 中文题名
+
+沿逃逸路径增长快于最大模的正幂
+
+## 中文题面
+
+趋于无穷远的路径是连续映射 $\gamma:\mathbb{R}\to\mathbb{C}$，满足 $t\to+\infty$ 时 $|\gamma(t)|\to+\infty$。只用到它在 $[0,\infty)$ 上的限制。
+
+对 $r\ge 0$，记 $M_f(r)=\max_{|z|=r}|f(z)|$。对每个这样的 $f$，是否存在指数 $\varepsilon>0$ 和一条趋于无穷远的路径 $\gamma$，使
+
+$$
+\lim_{t\to+\infty}\frac{|f(\gamma(t))|}{M_f(|\gamma(t)|)^{\varepsilon}}=+\infty?
+$$
+
+指数可以依赖于 $f$，沿路径保持不变。
+
+## 中文假设
+
+设 $f:\mathbb{C}\to\mathbb{C}$ 处处复可微，并且不是多项式函数。
+
+## 中文来源说明
+
+Paul Erdős，《Some unsolved problems》，匈牙利科学院数学研究所通讯 6（1961），221–254。印刷第 249 页，第 IV 节第 6 项，以 “Does there exist a path along of which” 开头的问句中的正幂例子。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
